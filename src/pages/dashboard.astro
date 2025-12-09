@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Dashboard as DashboardComponent } from "../components/dashboard/Dashboard.tsx";
+import Header from "../components/dashboard/header/Header.astro";
+import Footer from "../components/dashboard/Footer.astro";
+
+---
+
+<Layout title="Dashboard">
+    <!--min-h-screen -->
+    <section class="min-h-screen w-full particles-bg text-(--secondary-color) flex flex-col items-center p-5">
+        <Header />
+        <div class="flex-1">
+            <DashboardComponent client:load /> 
+        </div>
+        <Footer />
+    </section>
+</Layout>
+
+<script>
+    import { comprovateSession } from '../functions/comprovateSession.ts'
+    import { comprovateUserStreak } from '../functions/tasksFunctions/streak/comprovateUserStreak'
+
+    const { isUser } = await comprovateSession()
+    await comprovateUserStreak()
+
+    if (!isUser) {
+        window.location.href = '/sign-in'
+    }
+</script>

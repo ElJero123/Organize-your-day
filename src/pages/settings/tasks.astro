@@ -1,0 +1,28 @@
+---
+import LayoutSettings from "../../layouts/LayoutSettings.astro";
+import ListTasksFull from "../../components/Settings/ListTasks/ListTasks";
+import Skeleton from "../../components/UI/Skeleton";
+---
+
+<LayoutSettings>
+  <h1 class="text-4xl neon-text underline">Tasks record</h1>
+  <p class="mt-4 text-lg">Manage your tasks settings here.</p>
+  <div class="flex-1 hidden" id="container-tasks">
+    <ListTasksFull client:load />
+  </div>
+  <div id="container-load" class="mt-2 flex flex-col gap-3">
+    <Skeleton className="h-[50px] w-[200px] sm:w-full" />
+    <Skeleton className="h-[50px] w-[200px] sm:w-full" />
+    <Skeleton className="h-[50px] w-[200px] sm:w-full" />
+  </div>
+</LayoutSettings>
+
+<script>
+  const containerTasks = document.querySelector('#container-tasks')!
+  const containerLoad = document.querySelector('#container-load')!
+
+  setTimeout(() => {
+    containerLoad.classList.add('hidden')
+    containerTasks.classList.remove('hidden')
+  }, 1000)
+</script>

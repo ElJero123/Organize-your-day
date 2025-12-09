@@ -1,0 +1,32 @@
+---
+import { Cog8ToothIcon, FireIcon } from "@heroicons/react/24/outline"
+import StreakDays from "./StreakDays"
+---
+
+<header class="z-1 bg-transparent w-full h-[50px] flex items-center justify-between p-0 m-0">
+    <div class="p-3">
+        <a href="/settings" class="cursor-pointer hover:opacity-80 transition-opacity duration-200 ease-in-out">
+            <Cog8ToothIcon className="w-7 h-7 text-(--secondary-color)" />
+        </a>
+    </div>
+    <div class="p-3 flex items-center gap-2">
+        <StreakDays client:load />  
+        <FireIcon className="w-8 h-8" id="fire-icon" />  
+    </div>
+</header>
+
+<script>
+    import { getStreakFn } from "../../../functions/tasksFunctions/streak/getStreak"
+
+    const streaks = await getStreakFn()
+
+    const fireIcon = document.querySelector('#fire-icon')
+    const currDate = new Date()
+    currDate.setHours(0, 0, 0, 0)
+
+    const restoreDate = new Date(streaks?.restore_streak)
+
+    if (currDate < restoreDate) {
+        fireIcon?.classList.add('neon-icon')
+    }
+</script>

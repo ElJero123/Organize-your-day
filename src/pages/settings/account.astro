@@ -1,0 +1,22 @@
+---
+import AccountInfo from "../../components/Settings/AccountComponents/AccountInfo";
+import LayoutSettings from "../../layouts/LayoutSettings.astro";
+import AccountOptions from "../../components/Settings/AccountComponents/AccountOptions"
+
+---
+
+<LayoutSettings>
+    <main class="flex flex-col gap-10 z-1 w-[200px] sm:w-full">
+        <div>
+            <h1 class="text-4xl neon-text underline">Account Data</h1>
+            <p class="pt-2 text-xl">There's your info account</p>
+        </div>
+        
+
+        <AccountInfo client:load />
+
+        <AccountOptions client:load />
+    </main>
+    
+
+</LayoutSettings>

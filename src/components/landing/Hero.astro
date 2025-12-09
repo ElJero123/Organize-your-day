@@ -1,0 +1,71 @@
+---
+import Footer from "../dashboard/Footer.astro";
+
+
+---
+
+<main transition:name="background" class="min-h-screen w-full particles-bg text-(--secondary-color) flex flex-col items-center">
+    <header class="z-1 flex items-center justify-end w-full h-[50px] gap-5 pr-3">
+        <a href="/sign-in" id="sign-link-1" class="text-lg font-semibold hidden">Sign In</a>
+        <a href="/sign-up" id="sign-link-2" class="text-lg font-semibold hidden">Sign Up</a>
+        <div class="flex items-center justify-center gap-2">
+            <div>
+                <!-- User icon -->
+            </div>
+            <span id="username" class="font-semibold">Loading...</span>
+        </div>
+    </header>
+    <section class="flex-1 pt-30 flex flex-col items-center gap-15">
+        <div class="text-center flex flex-col gap-5 z-1">
+            <h1 class="text-8xl font-pp font-semibold text-(--title-color) neon-text">Organize Your Day</h1>
+            <p class="text-2xl">An app that helps you to organize your day through a to-do list</p>
+        </div>
+        <a 
+        href="/sign-in"
+        id="try-now"
+        class="
+            relative
+            z-0 opacity-80 
+            text-center
+            px-5 py-2 w-[150px] rounded-lg
+            bg-(--primary-color)/10
+            border border-(--secondary-color)/30
+            shadow-[0_5px_10px_0_rgba(95,169,208,0.3)]
+            text-(--secondary-color) font-semibold
+            transition-all duration-300 ease-in-out
+            hover:scale-105 hover:shadow-[0_10px_20px_0_rgba(95,169,208,0.3)]
+        ">
+            <div class="blur-xl absolute inset-0 bg-linear-to-br z-0 from-(--primary-color)/10 to-transparent pointer-events-none"></div>
+                Loading...
+        </a>
+    </section>
+    <Footer />
+</main>
+
+<script>
+    import { supabase } from "../../supabase/createClient";
+
+    const user = await supabase.auth.getUser();
+
+    const redirectLink = document.getElementById("try-now") as HTMLAnchorElement
+    const usernameSpan = document.getElementById("username") as HTMLSpanElement
+    const signLink1 = document.querySelector("#sign-link-1") as HTMLAnchorElement
+    const signLink2 = document.querySelector("#sign-link-2") as HTMLAnchorElement
+    const header = document.querySelector('header')
+
+    const { data: username } = await supabase.from("profiles").select("username").eq("id", user.data.user?.id).single()
+
+    if (username && user.data.user) {
+        redirectLink.href = "/dashboard"    
+        usernameSpan.innerHTML = username?.username.toString() || "User"
+    } else {
+        header?.classList.remove('pr-3')
+        signLink1.classList.remove("hidden")
+        signLink2.classList.remove("hidden")
+        usernameSpan.innerHTML = ''
+    }
+
+    redirectLink.classList.remove('z-0', 'opacity-80')
+    redirectLink.classList.add('z-1')
+    redirectLink.innerHTML = 'Try now'
+</script>

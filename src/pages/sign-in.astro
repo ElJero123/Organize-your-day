@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { SignIn as SignInComponent } from "../components/account/Sign-in.tsx"
+---
+
+<Layout title="Sign In">
+    <div transition:name="background">
+        <SignInComponent client:load />
+    </div>
+</Layout>

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@plugin "@midudev/tailwind-animations";
+
+:root {
+    --primary-color: #5fa9d0;
+    --secondary-color: #cbecff;
+    --title-color: #16b0db;
+    --bar-color: #02061700;
+}
+
+@keyframes neon-glow {
+  0%, 100% {
+    text-shadow:
+      0 0 2px var(--title-color),
+      0 0 5px var(--title-color),
+      0 0 7px var(--title-color),
+      0 0 10px var(--title-color);
+  }
+  50% {
+    text-shadow:
+      0 0 2px var(--title-color),
+      0 0 5px var(--title-color);
+  }
+}
+
+@keyframes neon-glow-danger {
+  0%, 100% {
+    text-shadow:
+      0 0 2px #fb2c36,
+      0 0 5px #fb2c36,
+      0 0 7px #fb2c36,
+      0 0 10px #fb2c36;
+  }
+  50% {
+    text-shadow:
+      0 0 2px #fb2c36,
+      0 0 5px #fb2c36;
+  }
+}
+
+@keyframes moveParticles {
+    0% {
+        background-position: 0 0, 0 0;
+    }
+    100% {
+        background-position: 1000px 1000px, -1000px -1000px;
+    }
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+} 
+
+
+@layer utilities {
+    .particles-bg {
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(circle at center, #000 0%, #020617 100%);
+    }
+
+    .neon-icon {
+        filter: drop-shadow(0 0 6px var(--title-color));
+    }
+
+    .particles-bg::before,
+    .particles-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-repeat: repeat;
+        background-size: 200px 200px;
+        opacity: 0.5;
+        animation: moveParticles 60s linear infinite;
+    }
+
+    .particles-bg::before {
+        background-image: radial-gradient(2px 2px at 20px 20px, #0ff 20%, transparent 100%);
+        filter: blur(2px);
+        animation-duration: 90s;
+    }
+
+    .particles-bg::after {
+        background-image: radial-gradient(1px 1px at 50px 50px, #39ff14 25%, transparent 100%);
+        animation-duration: 60s;
+        opacity: 0.8;
+    }
+
+    .loader {
+        width: 48px;
+        height: 48px;
+        border: 5px solid var(--secondary-color);
+        border-bottom-color: transparent;
+        border-radius: 50%;
+        display: inline-block;
+        box-sizing: border-box;
+        animation: rotation 1s linear infinite;
+    }
+
+    .neon-text-danger {
+        animation: neon-glow-danger 3s ease-in-out infinite;
+    }
+
+    .neon-text {
+        animation: neon-glow 3s ease-in-out infinite;
+    }
+
+    .neon-text-2 {
+        animation: neon-glow 6s ease-in-out infinite;
+    }
+
+    .font-pp {
+        font-family: 'Poppins', sans-serif;
+    }
+}
+
+.montserrat {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+	font-family: 'Montserrat', system-ui;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* 1st font: Poppins */
+/* 2nd font: Montserrat */

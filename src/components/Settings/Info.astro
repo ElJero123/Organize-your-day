@@ -1,0 +1,68 @@
+---
+import TasksCompletedBar from "../Graphics/TasksCompletedBar"
+import XPAndLevelBar from "../Graphics/XPAndLevelBar"
+import { FireIcon } from "@heroicons/react/24/outline"
+
+---
+
+<main class="flex flex-col gap-10">
+    <h1 class="text-4xl neon-text underline">Track Info</h1>
+
+    <section>
+        <h2 class="text-2xl neon-text">Streak days</h2>
+
+        <div class="w-full flex md:flex-row gap-10 md:gap-2 flex-col items-start justify-evenly md:items-center pt-10">
+            <div class="flex max-h-[200px]">
+                <FireIcon id="fire-icon" className="w-25 h-25" />
+                <div>
+                    <h3>Current days</h3>
+                    <p class="mt-5"><span id="streak-num">...</span> Days</p>
+                    <p class="text-xs md:text-base" id="message-streak">...</p>
+                </div>
+            </div>
+            <div class="flex max-h-[200px]">
+                <FireIcon className="w-25 h-25 neon-icon" />
+                <div>
+                    <h3>Max streak</h3>
+                    <p class="mt-5"><span id="max-streak-num">...</span> Days</p>
+                    <p class="text-xs w-[100px] md:w-full md:text-base">Good streak! but can you archieve more days?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl neon-text pb-3">Tasks percentage</h2>
+        <TasksCompletedBar client:only />
+    </section>
+
+    <section>
+        <h2 class="text-2xl neon-text pb-3">XP and Level</h2>
+        <XPAndLevelBar client:only />
+    </section>
+</main>
+
+<script>
+    import { getStreakFn } from "../../functions/tasksFunctions/streak/getStreak"
+
+    const streaks = await getStreakFn()
+
+    const streakSpan = document.querySelector('#streak-num')!
+    const maxStreakSpan = document.querySelector('#max-streak-num')!
+    const fireIcon = document.querySelector('#fire-icon')
+    const messageSteak = document.querySelector('#message-streak')!
+    const currDate = new Date()
+    currDate.setHours(0, 0, 0, 0)
+
+    const restoreDate = new Date(streaks?.restore_streak)
+
+    if (currDate < restoreDate) {
+        fireIcon?.classList.add('neon-icon')
+        messageSteak.innerHTML = 'The constancy is the key of success'
+    } else {
+        messageSteak.innerHTML = 'Activate your streak now!'
+    }
+
+    streakSpan.innerHTML = streaks?.streak
+    maxStreakSpan.innerHTML = streaks?.maxStreak
+</script>

@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+import { SignUp as SignUpComponent } from "../components/account/Sign.up";
+---
+
+<Layout title="Sign In">
+    <div transition:name="background">
+        <SignUpComponent client:load />
+    </div>
+</Layout>
